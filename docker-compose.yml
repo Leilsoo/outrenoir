@@ -1,0 +1,59 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: outrenoir_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: outrenoir
+      POSTGRES_PASSWORD: outrenoir_secret
+      POSTGRES_DB: outrenoir_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U outrenoir -d outrenoir_db']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: outrenoir_app
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    environment:
+      DATABASE_URL: postgresql://outrenoir:outrenoir_secret@db:5432/outrenoir_db
+      NEXTAUTH_SECRET: outrenoir-luxury-secret-key-change-in-production-2024
+      NEXTAUTH_URL: http://localhost:3000
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_APP_NAME: OUTRENOIR
+      STRIPE_SECRET_KEY: sk_test_placeholder
+      NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: pk_test_placeholder
+      STRIPE_WEBHOOK_SECRET: whsec_placeholder
+    depends_on:
+      db:
+        condition: service_healthy
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile.migrate
+    container_name: outrenoir_migrate
+    environment:
+      DATABASE_URL: postgresql://outrenoir:outrenoir_secret@db:5432/outrenoir_db
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  default:
+    name: outrenoir_network

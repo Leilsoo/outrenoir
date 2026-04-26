@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-inter: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-noir text-blanc antialiased;
+    font-family: var(--font-inter);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-noir;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-anthracite-light hover:bg-gris transition-colors;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-or/20 text-blanc;
+  }
+}
+
+@layer components {
+  /* Premium section divider */
+  .divider-or {
+    @apply w-16 h-px bg-gradient-to-r from-transparent via-or/60 to-transparent mx-auto;
+  }
+
+  /* Gold underline hover */
+  .hover-underline {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-or after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply bg-anthracite animate-shimmer bg-[length:400%_100%];
+    background-image: linear-gradient(
+      90deg,
+      #1E1E1E 25%,
+      #2A2A2A 50%,
+      #1E1E1E 75%
+    );
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
