@@ -5,37 +5,57 @@ import Image from 'next/image';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 
-const collections = [
+const DEFAULT_COLLECTIONS = [
   {
     name: 'Automne / Hiver',
     slug: 'automne-hiver',
-    description: 'Matières nobles, coupes architecturales, profondeur chromatique.',
+    description: 'Construction textile expérimentale pour la saison froide. Matières qui absorbent la lumière.',
     image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=800&q=90',
     year: '2024',
     span: 'lg:col-span-2',
-    height: 'h-[500px]',
+    height: 'h-[480px]',
+  },
+  {
+    name: 'Printemps / Été',
+    slug: 'ete',
+    description: "Légèreté textile, rigueur de construction. Les silhouettes s'allègent sans perdre leur présence.",
+    image: '/onassis.PNG',
+    year: '2025',
+    span: 'lg:col-span-1',
+    height: 'h-[480px]',
   },
   {
     name: 'Signature',
     slug: 'signature',
-    description: 'Silhouettes intemporelles qui transcendent les saisons.',
+    description: "Les pièces permanentes de la maison. Rien de superflu, rien d'absent.",
     image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=90',
     year: 'Permanente',
     span: 'lg:col-span-1',
-    height: 'h-[500px]',
+    height: 'h-[380px]',
   },
   {
     name: 'Édition Limitée',
     slug: 'edition-limitee',
-    description: 'Pièces exclusives en tirage limité pour ceux qui refusent l\'ordinaire.',
+    description: "Pièces en tirage restreint. Des objets à part entière, conçus pour durer au-delà de la saison.",
     image: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=800&q=90',
     year: 'Limitée',
-    span: 'lg:col-span-3',
-    height: 'h-[400px]',
+    span: 'lg:col-span-2',
+    height: 'h-[380px]',
   },
 ];
 
-export default function CollectionsSection() {
+type Props = {
+  overline?: string;
+  title?: string;
+  collectionImages?: Record<string, string>; // slug → image URL
+};
+
+export default function CollectionsSection({ overline, title, collectionImages }: Props) {
+  const collections = DEFAULT_COLLECTIONS.map(col => ({
+    ...col,
+    image: collectionImages?.[col.slug] ?? col.image,
+  }));
+
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
 
@@ -48,10 +68,10 @@ export default function CollectionsSection() {
         transition={{ duration: 0.8 }}
       >
         <p className="text-[9px] font-inter tracking-[0.4em] uppercase text-or mb-4">
-          Nos Collections
+          {overline ?? 'Nos Collections'}
         </p>
         <h2 className="font-cormorant text-display-md text-blanc font-light">
-          Une saison, une vision
+          {title ?? 'Formes & matières'}
         </h2>
       </motion.div>
 
@@ -88,7 +108,7 @@ export default function CollectionsSection() {
                 </p>
                 <div className="flex items-center gap-3">
                   <span className="text-[10px] font-inter tracking-[0.25em] uppercase text-blanc group-hover:text-or transition-colors">
-                    Découvrir
+                    Explorer
                   </span>
                   <motion.div
                     className="w-8 h-px bg-blanc group-hover:bg-or transition-colors"

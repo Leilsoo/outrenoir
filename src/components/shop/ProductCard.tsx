@@ -31,23 +31,32 @@ export default function ProductCard({ product }: Props) {
     >
       {/* Image container */}
       <Link href={`/boutique/${product.slug}`} className="relative block overflow-hidden bg-anthracite aspect-[3/4]">
-        {images.map((img, i) => (
-          <motion.div
-            key={img.id}
-            className="absolute inset-0"
-            initial={{ opacity: i === 0 ? 1 : 0 }}
-            animate={{ opacity: currentImage === i ? 1 : 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Image
-              src={img.url}
-              alt={img.alt ?? product.name}
-              fill
-              className="object-cover"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            />
-          </motion.div>
-        ))}
+        {images.length === 0 ? (
+          /* Fallback placeholder */
+          <div className="absolute inset-0 flex items-center justify-center bg-anthracite">
+            <span className="font-cormorant text-2xl tracking-[0.3em] text-blanc/10">
+              OUTRENOIR
+            </span>
+          </div>
+        ) : (
+          images.map((img, i) => (
+            <motion.div
+              key={img.id}
+              className="absolute inset-0"
+              initial={{ opacity: i === 0 ? 1 : 0 }}
+              animate={{ opacity: currentImage === i ? 1 : 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <Image
+                src={img.url}
+                alt={img.alt ?? product.name}
+                fill
+                className="object-cover"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
+            </motion.div>
+          ))
+        )}
 
         {/* Overlay on hover */}
         <motion.div
@@ -71,7 +80,7 @@ export default function ProductCard({ product }: Props) {
             }}
           >
             <ShoppingBag size={12} />
-            Choisir
+            Sélectionner
           </button>
         </motion.div>
 

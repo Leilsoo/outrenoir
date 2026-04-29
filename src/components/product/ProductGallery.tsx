@@ -33,7 +33,13 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
     return () => window.removeEventListener('keydown', handleKey);
   }, [prev, next]);
 
-  if (!images.length) return null;
+  if (!images.length) {
+    return (
+      <div className="relative aspect-[3/4] bg-anthracite flex items-center justify-center">
+        <span className="font-cormorant text-3xl tracking-[0.3em] text-blanc/10">OUTRENOIR</span>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-3">

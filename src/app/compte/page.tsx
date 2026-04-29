@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import SignOutButton from '@/components/ui/SignOutButton';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Mon compte' };
@@ -93,6 +94,10 @@ export default async function ComptePage() {
               ))}
             </div>
           </div>
+        </div>
+
+        <div className="mt-8">
+          <SignOutButton />
         </div>
       </div>
     </div>

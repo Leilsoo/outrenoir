@@ -6,7 +6,36 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import Button from '@/components/ui/Button';
 
-export default function HeroSection() {
+export type HeroContent = {
+  image: string;
+  overline: string;
+  titleLine1: string;
+  titleLine2: string;
+  subtitle: string;
+  ctaPrimaryLabel: string;
+  ctaPrimaryHref: string;
+  ctaSecondaryLabel: string;
+  ctaSecondaryHref: string;
+  credit: string;
+};
+
+const DEFAULTS: HeroContent = {
+  image: '/natback.png',
+  overline: 'Aesthetic requirements',
+  titleLine1: 'Beyond',
+  titleLine2: 'black.',
+  subtitle: 'A matter of light.',
+  ctaPrimaryLabel: 'Explorer la collection',
+  ctaPrimaryHref: '/boutique',
+  ctaSecondaryLabel: 'Collection Signature',
+  ctaSecondaryHref: '/boutique?collection=signature',
+  credit: 'Direction créative — Aristote Luciani',
+};
+
+type Props = { content?: Partial<HeroContent> };
+
+export default function HeroSection({ content }: Props) {
+  const c = { ...DEFAULTS, ...content };
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -29,10 +58,7 @@ export default function HeroSection() {
       >
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              'url(https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920&q=90)',
-          }}
+          style={{ backgroundImage: `url(${c.image})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-noir/60 via-noir/20 to-noir/80" />
       </motion.div>
@@ -48,7 +74,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          Collection Automne / Hiver 2024
+          {c.overline}
         </motion.p>
 
         <motion.h1
@@ -57,18 +83,18 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          L&apos;Élégance
+          {c.titleLine1}
           <br />
-          <span className="italic text-or">Absolue</span>
+          <span className="italic">{c.titleLine2}</span>
         </motion.h1>
 
         <motion.p
-          className="font-inter text-sm text-blanc/60 tracking-[0.15em] mb-12 max-w-md mx-auto"
+          className="font-inter text-sm text-blanc/50 tracking-[0.15em] mb-12 max-w-sm mx-auto"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8 }}
         >
-          Des pièces conçues pour transcender le temps. La maison OUTRENOIR.
+          {c.subtitle}
         </motion.p>
 
         <motion.div
@@ -78,10 +104,10 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 1 }}
         >
           <Button size="xl" variant="gold">
-            <Link href="/boutique">Découvrir la Collection</Link>
+            <Link href={c.ctaPrimaryHref}>{c.ctaPrimaryLabel}</Link>
           </Button>
           <Button size="xl" variant="outline">
-            <Link href="/boutique?collection=signature">Collection Signature</Link>
+            <Link href={c.ctaSecondaryHref}>{c.ctaSecondaryLabel}</Link>
           </Button>
         </motion.div>
       </motion.div>
@@ -109,7 +135,7 @@ export default function HeroSection() {
           className="text-[9px] font-inter tracking-[0.4em] uppercase text-blanc/20"
           style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
         >
-          Maison de Mode de Luxe — Paris
+          {c.credit}
         </p>
       </div>
     </section>

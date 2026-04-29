@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma';
 import AdminTable from '@/components/admin/AdminTable';
 import { formatPrice } from '@/lib/utils';
 import Image from 'next/image';
+import Link from 'next/link';
+import DeleteProductButton from '@/components/admin/DeleteProductButton';
 
 export default async function AdminProduitsPage() {
   const products = await prisma.product.findMany({
@@ -63,14 +65,26 @@ export default async function AdminProduitsPage() {
       key: 'actions',
       label: '',
       render: (row: Record<string, unknown>) => (
-        <a
-          href={`/boutique/${row.slug}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-inter text-xs text-or hover:text-or-clair transition-colors"
-        >
-          Voir →
-        </a>
+        <div className="flex items-center gap-4">
+          <a
+            href={`/admin/produits/${row.id}/editer`}
+            className="font-inter text-xs text-blanc/40 hover:text-blanc transition-colors"
+          >
+            Éditer
+          </a>
+          <a
+            href={`/boutique/${row.slug}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-inter text-xs text-or hover:text-or-clair transition-colors"
+          >
+            Voir →
+          </a>
+          <DeleteProductButton
+            productId={String(row.id)}
+            productName={String(row.name)}
+          />
+        </div>
       ),
     },
   ];
@@ -82,7 +96,15 @@ export default async function AdminProduitsPage() {
           <p className="font-inter text-[9px] uppercase tracking-[0.4em] text-or/60 mb-1">Catalogue</p>
           <h1 className="font-cormorant text-display-sm text-blanc font-light">Produits</h1>
         </div>
-        <span className="font-inter text-xs text-blanc/30">{products.length} produits</span>
+        <div className="flex items-center gap-4">
+          <span className="font-inter text-xs text-blanc/30">{products.length} produits</span>
+          <Link
+            href="/admin/produits/nouveau"
+            className="flex items-center gap-2 bg-or text-noir px-5 py-2.5 font-inter text-[10px] font-semibold uppercase tracking-[0.2em] hover:bg-or-clair transition-colors"
+          >
+            + Nouveau produit
+          </Link>
+        </div>
       </div>
       <AdminTable
         columns={columns}

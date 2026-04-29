@@ -6,7 +6,7 @@ import type { ProductCardProps } from '@/types';
 
 export const metadata: Metadata = {
   title: 'Boutique',
-  description: 'Découvrez toute la collection OUTRENOIR — manteaux, robes, chemises, accessoires et chaussures de luxe.',
+  description: 'Toute la collection OUTRENOIR — hauts, bas, outerwear, accessoires. Construction textile expérimentale. Direction créative Aristote Luciani.',
 };
 
 interface PageProps {

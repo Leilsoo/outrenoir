@@ -14,6 +14,7 @@ interface MobileMenuProps {
 const menuLinks = [
   { href: '/boutique', label: 'Boutique' },
   { href: '/boutique?collection=automne-hiver', label: 'Automne / Hiver' },
+  { href: '/boutique?collection=ete', label: 'Printemps / Été' },
   { href: '/boutique?collection=signature', label: 'Signature' },
   { href: '/boutique?collection=edition-limitee', label: 'Édition Limitée' },
   { href: '/boutique?category=manteaux', label: 'Manteaux' },
@@ -115,6 +116,15 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <div className="border-t border-blanc/10 px-6 py-6 space-y-3">
               {session ? (
                 <>
+                  {session.user?.role === 'ADMIN' && (
+                    <Link
+                      href="/admin/produits"
+                      onClick={onClose}
+                      className="flex items-center justify-center bg-or text-noir py-2 font-inter text-[10px] uppercase tracking-[0.2em] font-semibold hover:bg-or-clair transition-colors"
+                    >
+                      Administration
+                    </Link>
+                  )}
                   <Link
                     href="/compte"
                     onClick={onClose}

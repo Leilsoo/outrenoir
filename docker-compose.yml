@@ -34,6 +34,8 @@ services:
       STRIPE_SECRET_KEY: sk_test_placeholder
       NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: pk_test_placeholder
       STRIPE_WEBHOOK_SECRET: whsec_placeholder
+    volumes:
+      - uploads_data:/app/public/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -52,6 +54,7 @@ services:
 
 volumes:
   postgres_data:
+  uploads_data:
     driver: local
 
 networks:

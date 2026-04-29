@@ -9,34 +9,34 @@ module.exports = {
     extend: {
       colors: {
         noir: {
-          DEFAULT: '#0A0A0A',
-          soft: '#141414',
-          deep: '#050505',
+          DEFAULT: 'rgb(var(--color-noir) / <alpha-value>)',
+          soft: 'rgb(var(--color-noir-soft) / <alpha-value>)',
+          deep: 'rgb(var(--color-noir-deep) / <alpha-value>)',
         },
         anthracite: {
-          DEFAULT: '#1E1E1E',
-          light: '#2A2A2A',
-          medium: '#333333',
+          DEFAULT: 'rgb(var(--color-anthracite) / <alpha-value>)',
+          light: 'rgb(var(--color-anthracite-light) / <alpha-value>)',
+          medium: 'rgb(var(--color-anthracite-medium) / <alpha-value>)',
         },
         gris: {
-          DEFAULT: '#6B6B6B',
-          clair: '#9A9A9A',
-          pale: '#EBEBEB',
+          DEFAULT: 'rgb(var(--color-gris) / <alpha-value>)',
+          clair: 'rgb(var(--color-gris-clair) / <alpha-value>)',
+          pale: 'rgb(var(--color-gris-pale) / <alpha-value>)',
         },
         beige: {
-          DEFAULT: '#F5F0E8',
-          pale: '#FAF8F5',
+          DEFAULT: 'rgb(var(--color-beige) / <alpha-value>)',
+          pale: 'rgb(var(--color-beige-pale) / <alpha-value>)',
         },
         blanc: {
-          DEFAULT: '#FAFAF8',
-          pur: '#FFFFFF',
-          casse: '#F5F5F0',
+          DEFAULT: 'rgb(var(--color-blanc) / <alpha-value>)',
+          pur: 'rgb(var(--color-blanc-pur) / <alpha-value>)',
+          casse: 'rgb(var(--color-blanc-casse) / <alpha-value>)',
         },
         or: {
-          DEFAULT: '#C9A97A',
-          clair: '#E8D5A3',
-          deep: '#A8864E',
-          champagne: '#F0E0C0',
+          DEFAULT: 'rgb(var(--color-or) / <alpha-value>)',
+          clair: 'rgb(var(--color-or-clair) / <alpha-value>)',
+          deep: 'rgb(var(--color-or-deep) / <alpha-value>)',
+          champagne: 'rgb(var(--color-or-champagne) / <alpha-value>)',
         },
       },
       fontFamily: {

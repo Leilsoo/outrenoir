@@ -375,6 +375,32 @@ model WishlistItem {
 }
 
 // ─────────────────────────────────────────────
+// CMS — CONTENU DU SITE
+// ─────────────────────────────────────────────
+
+enum ContentType {
+  TEXT
+  RICHTEXT
+  IMAGE
+  URL
+  COLOR
+}
+
+model SiteContent {
+  id        String      @id @default(cuid())
+  key       String      @unique  // e.g. "hero.title", "hero.image"
+  value     String      @db.Text
+  type      ContentType @default(TEXT)
+  label     String      // Libellé humain pour l'admin
+  section   String      // Groupe : "hero", "collections", "manifeste"
+  order     Int         @default(0)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@map("site_content")
+}
+
+// ─────────────────────────────────────────────
 // LOGS ADMIN
 // ─────────────────────────────────────────────
 

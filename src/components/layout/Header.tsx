@@ -10,12 +10,15 @@ import { useCartStore } from '@/store/cartStore';
 import { cn } from '@/lib/utils';
 import MobileMenu from './MobileMenu';
 import CartDrawer from '@/components/cart/CartDrawer';
+import ThemeToggle from './ThemeToggle';
 
 const navLinks = [
   { href: '/boutique', label: 'Boutique' },
   { href: '/boutique?collection=automne-hiver', label: 'Automne / Hiver' },
+  { href: '/boutique?collection=ete', label: 'Printemps / Été' },
   { href: '/boutique?collection=signature', label: 'Signature' },
   { href: '/boutique?collection=edition-limitee', label: 'Édition Limitée' },
+  { href: '/histoire', label: 'Histoire' },
 ];
 
 export default function Header() {
@@ -89,6 +92,19 @@ export default function Header() {
               >
                 <Search size={18} />
               </button>
+
+              {/* Theme toggle */}
+              <ThemeToggle />
+
+              {/* Admin shortcut */}
+              {session?.user?.role === 'ADMIN' && (
+                <Link
+                  href="/admin/produits"
+                  className="hidden md:flex items-center font-inter text-[9px] uppercase tracking-[0.2em] bg-or text-noir px-3 py-1.5 hover:bg-or-clair transition-colors"
+                >
+                  Admin
+                </Link>
+              )}
 
               {/* Account */}
               <Link
