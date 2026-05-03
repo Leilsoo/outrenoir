@@ -992,11 +992,147 @@ async function main() {
   });
   console.log('✓ Logs admin créés');
 
+  await seedCMS();
+
   console.log('\n✅ Seed OUTRENOIR terminé avec succès !');
   console.log('─────────────────────────────────────────────');
   console.log('👤 Admin :  admin@outrenoir.com / Admin@Outrenoir2024!');
   console.log('👤 Client : sophie.martin@email.com / Password123!');
   console.log('─────────────────────────────────────────────\n');
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CMS — Seed du contenu des pages
+// ─────────────────────────────────────────────────────────────────────────────
+
+async function seedCMS() {
+  console.log('🌱 Seed CMS — contenu des pages...');
+
+  // Section n'a pas de contrainte unique native : on cherche par (pageId, type)
+  // et on met à jour si existant, sinon on crée.
+  async function getOrCreateSection(
+    pageId: string,
+    type: string,
+    title: string,
+    order: number
+  ) {
+    const existing = await prisma.section.findFirst({ where: { pageId, type } });
+    if (existing) {
+      return prisma.section.update({ where: { id: existing.id }, data: { title, order } });
+    }
+    return prisma.section.create({ data: { pageId, type, title, order } });
+  }
+
+  // Upsert d'un SectionField par la contrainte unique @@unique([sectionId, key]).
+  async function upsertField(
+    sectionId: string,
+    key: string,
+    label: string,
+    type: string,
+    value: string,
+    order: number
+  ) {
+    return prisma.sectionField.upsert({
+      where: { sectionId_key: { sectionId, key } },
+      update: { label, type, value, order },
+      create: { sectionId, key, label, type, value, order },
+    });
+  }
+
+  // ── Page : Accueil ────────────────────────────────────────────────────────
+
+  const home = await prisma.pageContent.upsert({
+    where: { slug: 'home' },
+    update: { title: "Page d'accueil", isPublished: true },
+    create: { slug: 'home', title: "Page d'accueil", isPublished: true },
+  });
+
+  const hero = await getOrCreateSection(home.id, 'hero', 'Bloc Hero', 1);
+  await upsertField(hero.id, 'title',    'Titre principal', 'text',     "L'ÉLÉGANCE\nÀ L'ÉTAT PUR",                                                                                                    1);
+  await upsertField(hero.id, 'subtitle', 'Sous-titre',      'textarea', "Découvrez notre collection exclusive de pièces intemporelles, conçues pour celles et ceux qui refusent de choisir entre l'art et la mode.", 2);
+  await upsertField(hero.id, 'ctaText',  'Texte du bouton', 'text',     'Explorer la collection',                                                                                                        3);
+  await upsertField(hero.id, 'ctaUrl',   'Lien du bouton',  'url',      '/boutique',                                                                                                                     4);
+  await upsertField(hero.id, 'imageUrl', 'Image de fond',   'image',    '',                                                                                                                              5);
+
+  const colSec = await getOrCreateSection(home.id, 'collections', 'Section Collections', 2);
+  await upsertField(colSec.id, 'title',        'Titre de section',          'text',  'NOS COLLECTIONS',                       1);
+  await upsertField(colSec.id, 'col1Title',    'Collection 1 — Titre',      'text',  'Automne / Hiver',                       2);
+  await upsertField(colSec.id, 'col1Subtitle', 'Collection 1 — Sous-titre', 'text',  '24/25',                                 3);
+  await upsertField(colSec.id, 'col1Url',      'Collection 1 — Lien',       'url',   '/boutique?collection=automne-hiver',     4);
+  await upsertField(colSec.id, 'col1ImageUrl', 'Collection 1 — Image',      'image', '',                                      5);
+  await upsertField(colSec.id, 'col2Title',    'Collection 2 — Titre',      'text',  'Signature',                             6);
+  await upsertField(colSec.id, 'col2Subtitle', 'Collection 2 — Sous-titre', 'text',  'Intemporel',                            7);
+  await upsertField(colSec.id, 'col2Url',      'Collection 2 — Lien',       'url',   '/boutique?collection=signature',         8);
+  await upsertField(colSec.id, 'col2ImageUrl', 'Collection 2 — Image',      'image', '',                                      9);
+  await upsertField(colSec.id, 'col3Title',    'Collection 3 — Titre',      'text',  'Édition Limitée',                      10);
+  await upsertField(colSec.id, 'col3Subtitle', 'Collection 3 — Sous-titre', 'text',  'Exclusivité',                          11);
+  await upsertField(colSec.id, 'col3Url',      'Collection 3 — Lien',       'url',   '/boutique?collection=edition-limitee',  12);
+  await upsertField(colSec.id, 'col3ImageUrl', 'Collection 3 — Image',      'image', '',                                     13);
+
+  const feat = await getOrCreateSection(home.id, 'featured-products', 'Produits Vedettes', 3);
+  await upsertField(feat.id, 'title',    'Titre de section', 'text', 'SÉLECTION DU MOMENT',           1);
+  await upsertField(feat.id, 'subtitle', 'Sous-titre',       'text', 'Des pièces choisies avec soin', 2);
+  await upsertField(feat.id, 'ctaText',  'Texte du bouton',  'text', 'Voir toute la collection',      3);
+  await upsertField(feat.id, 'ctaUrl',   'Lien du bouton',   'url',  '/boutique',                     4);
+
+  console.log('✓ Page "home" créée');
+
+  // ── Page : À propos ───────────────────────────────────────────────────────
+
+  const about = await prisma.pageContent.upsert({
+    where: { slug: 'a-propos' },
+    update: { title: 'À propos', isPublished: true },
+    create: { slug: 'a-propos', title: 'À propos', isPublished: true },
+  });
+
+  const aboutSec = await getOrCreateSection(about.id, 'text', 'Bloc À propos', 1);
+  await upsertField(aboutSec.id, 'title',   'Titre',   'text',     'NOTRE HISTOIRE',                                                                                    1);
+  await upsertField(aboutSec.id, 'content', 'Contenu', 'textarea', "OUTRENOIR est née de la conviction que le luxe véritable réside dans la discrétion et la perfection des détails.", 2);
+
+  console.log('✓ Page "a-propos" créée');
+
+  // ── Page : Mentions légales ───────────────────────────────────────────────
+
+  const mentions = await prisma.pageContent.upsert({
+    where: { slug: 'mentions-legales' },
+    update: { title: 'Mentions légales', isPublished: true },
+    create: { slug: 'mentions-legales', title: 'Mentions légales', isPublished: true },
+  });
+
+  const mentionsSec = await getOrCreateSection(mentions.id, 'legal', 'Contenu mentions légales', 1);
+  await upsertField(mentionsSec.id, 'title',   'Titre',   'text',     'MENTIONS LÉGALES',                                                                    1);
+  await upsertField(mentionsSec.id, 'content', 'Contenu', 'textarea', "Éditeur du site : OUTRENOIR SAS\nSiège social : Paris, France\nRCS : à compléter",    2);
+
+  console.log('✓ Page "mentions-legales" créée');
+
+  // ── Page : CGV ────────────────────────────────────────────────────────────
+
+  const cgv = await prisma.pageContent.upsert({
+    where: { slug: 'cgv' },
+    update: { title: 'Conditions Générales de Vente', isPublished: true },
+    create: { slug: 'cgv', title: 'Conditions Générales de Vente', isPublished: true },
+  });
+
+  const cgvSec = await getOrCreateSection(cgv.id, 'legal', 'Contenu CGV', 1);
+  await upsertField(cgvSec.id, 'title',   'Titre',   'text',     'CONDITIONS GÉNÉRALES DE VENTE',    1);
+  await upsertField(cgvSec.id, 'content', 'Contenu', 'textarea', "À compléter par l'équipe juridique.", 2);
+
+  console.log('✓ Page "cgv" créée');
+
+  // ── Page : Politique de confidentialité ──────────────────────────────────
+
+  const conf = await prisma.pageContent.upsert({
+    where: { slug: 'confidentialite' },
+    update: { title: 'Politique de confidentialité', isPublished: true },
+    create: { slug: 'confidentialite', title: 'Politique de confidentialité', isPublished: true },
+  });
+
+  const confSec = await getOrCreateSection(conf.id, 'legal', 'Contenu confidentialité', 1);
+  await upsertField(confSec.id, 'title',   'Titre',   'text',     'POLITIQUE DE CONFIDENTIALITÉ',       1);
+  await upsertField(confSec.id, 'content', 'Contenu', 'textarea', "À compléter par l'équipe juridique.", 2);
+
+  console.log('✓ Page "confidentialite" créée');
+  console.log('✅ Seed CMS terminé\n');
 }
 
 main()

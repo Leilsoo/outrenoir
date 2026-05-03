@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { prisma } from '@/lib/prisma';
 import HeroSection from '@/components/home/HeroSection';
 import CollectionsSection from '@/components/home/CollectionsSection';
@@ -34,13 +33,51 @@ async function getFeaturedProducts(): Promise<ProductCardProps[]> {
   }));
 }
 
+type SectionFieldData = { key: string; value: string; type: string; label: string; order: number };
+type SectionData = { type: string; isVisible: boolean; fields: SectionFieldData[] };
+
+async function getHomeSections(): Promise<SectionData[]> {
+  try {
+    const page = await prisma.pageContent.findUnique({
+      where: { slug: 'home', isPublished: true },
+      include: {
+        sections: {
+          where: { isVisible: true },
+          orderBy: { order: 'asc' },
+          include: { fields: { orderBy: { order: 'asc' } } },
+        },
+      },
+    });
+    if (!page) return [];
+    return page.sections.map((s) => ({
+      type: s.type,
+      isVisible: s.isVisible,
+      fields: s.fields.map((f) => ({
+        key: f.key,
+        value: f.value,
+        type: f.type,
+        label: f.label,
+        order: f.order,
+      })),
+    }));
+  } catch {
+    return [];
+  }
+}
+
 export default async function HomePage() {
-  const featured = await getFeaturedProducts();
+  const [featured, sections] = await Promise.all([
+    getFeaturedProducts(),
+    getHomeSections(),
+  ]);
+
+  const heroSection = sections.find((s) => s.type === 'hero');
+  const collectionsSection = sections.find((s) => s.type === 'collections');
 
   return (
     <>
-      <HeroSection />
-      <CollectionsSection />
+      <HeroSection data={heroSection} />
+      <CollectionsSection data={collectionsSection} />
       <FeaturedProducts products={featured} />
 
       {/* Brand statement */}

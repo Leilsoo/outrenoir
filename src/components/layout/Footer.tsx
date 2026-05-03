@@ -135,9 +135,9 @@ export default function Footer() {
             © {new Date().getFullYear()} OUTRENOIR. Tous droits réservés.
           </p>
           <div className="flex items-center gap-6">
-            <span className="font-inter text-xs text-blanc/20">Mentions légales</span>
-            <span className="font-inter text-xs text-blanc/20">Confidentialité</span>
-            <span className="font-inter text-xs text-blanc/20">CGV</span>
+            <Link href="/mentions-legales" className="font-inter text-xs text-blanc/20 hover:text-blanc/50 transition-colors">Mentions légales</Link>
+            <Link href="/confidentialite" className="font-inter text-xs text-blanc/20 hover:text-blanc/50 transition-colors">Confidentialité</Link>
+            <Link href="/cgv" className="font-inter text-xs text-blanc/20 hover:text-blanc/50 transition-colors">CGV</Link>
           </div>
         </div>
       </div>

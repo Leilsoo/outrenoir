@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Package, ShoppingBag, Users, ArrowLeft } from 'lucide-react';
+import { LayoutDashboard, Package, ShoppingBag, Users, ArrowLeft, LayoutTemplate } from 'lucide-react';
 
 const navItems = [
   { href: '/admin', label: 'Tableau de bord', icon: LayoutDashboard },
   { href: '/admin/produits', label: 'Produits', icon: Package },
   { href: '/admin/commandes', label: 'Commandes', icon: ShoppingBag },
   { href: '/admin/utilisateurs', label: 'Utilisateurs', icon: Users },
+  { href: '/admin/contenu', label: 'Contenu', icon: LayoutTemplate },
 ];
 
 export default function AdminSidebar() {

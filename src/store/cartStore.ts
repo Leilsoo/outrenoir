@@ -84,6 +84,7 @@ export const useCartStore = create<CartStore>()(
     {
       name: 'outrenoir-cart',
       storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({ items: state.items }),
     }
   )
 );

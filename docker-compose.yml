@@ -28,7 +28,9 @@ services:
     environment:
       DATABASE_URL: postgresql://outrenoir:outrenoir_secret@db:5432/outrenoir_db
       
+      NEXTAUTH_SECRET: outrenoir-luxury-secret-key-change-in-production-2024
       NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_DEBUG: "1"
       NEXT_PUBLIC_APP_URL: http://localhost:3000
       NEXT_PUBLIC_APP_NAME: OUTRENOIR
       STRIPE_SECRET_KEY: sk_test_placeholder

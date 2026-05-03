@@ -48,3 +48,11 @@ export function slugify(str: string): string {
 export function getDiscountPercentage(price: number, comparePrice: number): number {
   return Math.round(((comparePrice - price) / comparePrice) * 100);
 }
+
+export function getField(
+  fields: { key: string; value: string }[],
+  key: string,
+  fallback = ''
+): string {
+  return fields.find((f) => f.key === key)?.value || fallback;
+}

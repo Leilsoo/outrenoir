@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    return NextResponse.json({ orderNumber: order.orderNumber }, { status: 201 });
+    return NextResponse.json({ orderId: order.id, orderNumber: order.orderNumber }, { status: 201 });
   } catch {
     return NextResponse.json({ error: 'Erreur lors de la création de la commande' }, { status: 500 });
   }

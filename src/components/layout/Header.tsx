@@ -23,9 +23,12 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const { data: session } = useSession();
   const { itemCount, isOpen, openCart, closeCart } = useCartStore();
+
+  useEffect(() => { setMounted(true); }, []);
 
   const isHome = pathname === '/';
 
@@ -106,7 +109,7 @@ export default function Header() {
                 aria-label="Panier"
               >
                 <ShoppingBag size={18} />
-                {itemCount() > 0 && (
+                {mounted && itemCount() > 0 && (
                   <motion.span
                     key={itemCount()}
                     initial={{ scale: 0 }}

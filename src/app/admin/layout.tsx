@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Administration — OUTRENOIR' };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await getServerSession(authOptions);
-  if (!session?.user || session.user.role !== 'ADMIN') {
+  if (!session?.user || !['ADMIN', 'SUPER_ADMIN'].includes(session.user.role)) {
     redirect('/connexion?callbackUrl=/admin');
   }
 
